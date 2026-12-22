@@ -37,6 +37,10 @@ typedef enum
 qboolean XR_Init (void);
 qboolean XR_Enabled (void);
 void	 XR_Shutdown (void);
+// Is there a room to draw in? Without one the engine is a window, and each frame XR_WatchDesktop
+// listens for spatiand-host saying that has changed (and restarts the engine in the other mode).
+qboolean XR_DesktopIs3D (void);
+void	 XR_WatchDesktop (void);
 
 // Vulkan through the runtime (XR_KHR_vulkan_enable2).
 VkResult		 XR_CreateVulkanInstance (PFN_vkGetInstanceProcAddr get_proc_addr, const VkInstanceCreateInfo *info, VkInstance *instance);

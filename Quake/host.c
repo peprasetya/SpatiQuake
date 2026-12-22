@@ -1214,6 +1214,8 @@ static void _Host_Frame (double time)
 	if (host_framecount == 0)
 		SCR_EndStartupLoadingPlaque ();
 
+	XR_WatchDesktop ();
+
 	NET_Poll ();
 
 	if (cl.sendprespawn)

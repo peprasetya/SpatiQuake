@@ -29,6 +29,17 @@ network access to some hosts (LunarG's SDK, ffmpeg.org, fteqcc.org). So:
   layer): the test disconnects first. A screenshot asked for in a frame that got no image to draw
   into is now kept for the next frame, not dropped.
 
+## Flat and 3D desktops
+
+The engine draws in the OpenXR mode only when there is a room to draw in (`XR_DesktopIs3D`):
+spatiand-host's `SPATIAND_GLASSES=0` says there is not, otherwise a session of Spatiand's own has
+`Spatiand` in `XDG_CURRENT_DESKTOP`, and any other named desktop (SteamOS's KDE) is flat. On a flat
+desktop it is an ordinary window with keyboard and mouse, and says `set_layer window` to the host.
+`set_glasses` on the control socket changes the mode while it runs (`XR_WatchDesktop`): Vulkan is
+made through the runtime or for a window and cannot change over in place, so the engine saves a
+single-player game, execs itself and loads it. A local Spatiand session gets no such word from
+Spatiand when glasses come or go; only spatiand-host's applications change over.
+
 ## Done
 
 ### Step 1: vkQuake builds and runs on Linux, in CI

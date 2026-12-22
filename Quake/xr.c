@@ -28,6 +28,12 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <openxr/openxr.h>
 #include <openxr/openxr_platform.h>
 
+#ifdef __linux__
+#include <errno.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#endif
+
 #if defined(_WIN32)
 #define XR_LOADER_LIBRARY "openxr_loader.dll"
 #elif defined(__APPLE__)
@@ -203,6 +209,122 @@ static void XR_AimHoldUp_f (void)
 
 /*
 ===============
+XR_DesktopIs3D
+
+Whether there is a room to draw in, or only a flat desktop to be a window on. spatiand-host says
+for the session it streams to (SPATIAND_GLASSES, then set_glasses: XR_WatchDesktop); a session of
+Spatiand's own names itself in XDG_CURRENT_DESKTOP. Spatiand's runtime answers on any desktop, and
+without a compositor to show them in its pictures go nowhere, so finding a runtime does not settle it.
+===============
+*/
+qboolean XR_DesktopIs3D (void)
+{
+	const char *glasses = getenv ("SPATIAND_GLASSES");
+	if (glasses && !strcmp (glasses, "0"))
+		return false;
+	if (COM_CheckParm ("-xr"))
+		return true;
+	const char *remote = getenv ("SPATIAND_REMOTE_APP");
+	const char *desktop = getenv ("XDG_CURRENT_DESKTOP");
+	if ((remote && remote[0]) || !desktop || !desktop[0])
+		return true;
+	return strstr (desktop, "Spatiand") != NULL;
+}
+
+#ifdef __linux__
+static qboolean xr_flat_desktop; // flat because the desktop is, not because OpenXR could not start
+
+static int XR_ControlSocket (void)
+{
+	const char *text = getenv ("SPATIAND_CONTROL_FD");
+	return (text && text[0]) ? atoi (text) : -1;
+}
+
+static void XR_TellHost (const char *message)
+{
+	const int fd = XR_ControlSocket ();
+	if (fd >= 0 && send (fd, message, strlen (message), MSG_NOSIGNAL) < 0)
+		Con_Printf ("Could not tell spatiand-host: %s\n", message);
+}
+
+#define XR_SWITCH_SAVE "spatiquake_switch"
+
+// Start again in the other mode. Vulkan was made through the runtime or for a window, so it cannot
+// change over in place; exec keeps the process and the control socket, which the host knows the
+// application by. A game in progress is saved and loaded again.
+static void XR_Restart (qboolean room)
+{
+	const qboolean save = sv.active && !sv.nomonsters && !cl.intermission && svs.maxclients == 1 && cl.stats[STAT_HEALTH] > 0;
+	if (save)
+		Cmd_ExecuteString ("save " XR_SWITCH_SAVE "\n", src_command);
+	setenv ("SPATIAND_GLASSES", room ? "1" : "0", 1);
+
+	const int argc = host_parms->argc;
+	char	**argv = malloc (sizeof (char *) * (argc + 3));
+	int		  count = 0;
+	for (int i = 0; i < argc; ++i)
+	{
+		if (!strcmp (host_parms->argv[i], "+load") && i + 1 < argc && !strcmp (host_parms->argv[i + 1], XR_SWITCH_SAVE))
+			++i; // from the switch before this one
+		else
+			argv[count++] = host_parms->argv[i];
+	}
+	if (save)
+	{
+		argv[count++] = "+load";
+		argv[count++] = XR_SWITCH_SAVE;
+	}
+	argv[count] = NULL;
+
+	CL_Disconnect ();
+	Host_ShutdownServer (false);
+	Host_Shutdown ();
+	fflush (NULL);
+	execv ("/proc/self/exe", argv);
+	Sys_Error ("Could not restart for the desktop's change: %s", strerror (errno));
+}
+
+/*
+===============
+XR_WatchDesktop
+
+Each frame: has spatiand-host said the glasses came on or went off?
+===============
+*/
+void XR_WatchDesktop (void)
+{
+	static double changed_at;
+	static int	  wanted = -1;
+	const int	  fd = XR_ControlSocket ();
+	if (fd < 0 || COM_CheckParm ("-noxr"))
+		return;
+
+	char buffer[128];
+	for (;;)
+	{
+		const ssize_t n = recv (fd, buffer, sizeof (buffer) - 1, MSG_DONTWAIT);
+		if (n <= 0)
+			break;
+		buffer[n] = 0;
+		if (!strncmp (buffer, "set_glasses ", 12))
+		{
+			wanted = buffer[12] != '0';
+			changed_at = Sys_DoubleTime ();
+			Con_Printf ("spatiand-host: glasses %s\n", wanted ? "on" : "off");
+		}
+	}
+	if (wanted < 0 || wanted == (int)xr_enabled || (wanted && !xr_flat_desktop))
+		return;
+	// A restart takes a moment: a cable that is being wiggled gets one, not one per flicker.
+	if (Sys_DoubleTime () - changed_at >= 1.0)
+		XR_Restart (wanted);
+}
+#else
+void XR_WatchDesktop (void) {}
+#endif
+
+/*
+===============
 XR_Init
 ===============
 */
@@ -222,6 +344,18 @@ qboolean XR_Init (void)
 
 	if (COM_CheckParm ("-noxr"))
 		return false;
+
+	if (!XR_DesktopIs3D ())
+	{
+		Con_Printf ("OpenXR: the desktop is flat; drawing in a window\n");
+#ifdef __linux__
+		xr_flat_desktop = true;
+		XR_TellHost ("set_eye_layout mono");
+		XR_TellHost ("set_layer window");
+		XR_TellHost ("set_cursor_drawn 0");
+#endif
+		return false;
+	}
 
 	if (!XR_LoadGlobal ())
 	{

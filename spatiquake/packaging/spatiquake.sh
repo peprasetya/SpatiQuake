@@ -2,9 +2,11 @@
 # Start SpatiQuake from its folder (as Spatiand installs it, or as unpacked): the engine in bin/,
 # the libraries it was built with in lib/, LibreQuake's data in id1/. Arguments go to the engine.
 #
-# The OpenXR mode is on when an OpenXR runtime is found: inside a Spatiand session Spatiand names
-# its own (XR_RUNTIME_JSON), and spatiand-host's catalogue entry does the same. Elsewhere the
-# engine is an ordinary flat vkQuake. -xr insists on the OpenXR mode, -noxr refuses it.
+# The OpenXR mode is on when the desktop is 3D and an OpenXR runtime is found: inside a Spatiand
+# session Spatiand names its own (XR_RUNTIME_JSON), and spatiand-host's catalogue entry does the
+# same. On a flat desktop (SteamOS's own, or a host whose session has no glasses on) the engine is an
+# ordinary vkQuake window, and spatiand-host's set_glasses changes it over while it runs. -xr insists
+# on the OpenXR mode unless the host says there are no glasses, -noxr refuses it.
 here="$(cd "$(dirname "$0")" && pwd)"
 
 # Saves, configs and screenshots go in the user's own folder, not the application's, which an

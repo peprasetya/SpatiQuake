@@ -136,13 +136,15 @@ int main (int argc, char *argv[])
 	else
 		while (1)
 		{
+			/* In the OpenXR mode the window stays hidden and the runtime paces the frames */
+			const qboolean windowless = listening || XR_Enabled ();
 			/* If we have no input focus at all, sleep a bit */
-			if ((!listening && !VID_HasMouseOrInputFocus ()) || cl.paused)
+			if ((!windowless && !VID_HasMouseOrInputFocus ()) || cl.paused)
 			{
 				SDL_Delay (16);
 			}
 			/* If we're minimised, sleep a bit more */
-			if (!listening && VID_IsMinimized ())
+			if (!windowless && VID_IsMinimized ())
 				SDL_Delay (32);
 			newtime = Sys_DoubleTime ();
 			time = newtime - oldtime;

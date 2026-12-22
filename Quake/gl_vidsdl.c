@@ -654,8 +654,14 @@ static qboolean VID_SetMode (int width, int height, float refreshrate, qboolean 
 #endif
 	}
 
-	SDL_ShowWindow (draw_context);
-	SDL_RaiseWindow (draw_context);
+	// OpenXR: the runtime has its own window and nothing is drawn in this one. Shown, it is an empty
+	// window of the same application, and a host that treats an application's windows alike makes
+	// it the room in place of the runtime's.
+	if (!XR_Enabled ())
+	{
+		SDL_ShowWindow (draw_context);
+		SDL_RaiseWindow (draw_context);
+	}
 
 #ifdef USE_SDL3
 	// window size, position and fullscreen changes are asynchronous requests
@@ -4221,7 +4227,7 @@ void VID_Init (void)
 	vid.fullbright = 256 - LittleLong (*((int *)vid.colormap + 2048));
 
 	VID_SetMode (width, height, refreshrate, fullscreen);
-	if (COM_CheckParm ("-xr") && !XR_Enabled ())
+	if (COM_CheckParm ("-xr") && !XR_Enabled () && XR_DesktopIs3D ())
 		Sys_Error ("-xr: no OpenXR runtime with a head-mounted display (see the console log)");
 
 	// set window icon
