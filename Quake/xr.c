@@ -20,6 +20,30 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "quakedef.h"
 
+/*
+===============
+XR_DesktopIs3D
+
+Whether there is a room to draw in, or only a flat desktop to be a window on. spatiand-host says
+for the session it streams to (SPATIAND_GLASSES, then set_glasses: XR_WatchDesktop); a session of
+Spatiand's own names itself in XDG_CURRENT_DESKTOP. Spatiand's runtime answers on any desktop, and
+without a compositor to show them in its pictures go nowhere, so finding a runtime does not settle it.
+===============
+*/
+qboolean XR_DesktopIs3D (void)
+{
+	const char *glasses = getenv ("SPATIAND_GLASSES");
+	if (glasses && !strcmp (glasses, "0"))
+		return false;
+	if (COM_CheckParm ("-xr"))
+		return true;
+	const char *remote = getenv ("SPATIAND_REMOTE_APP");
+	const char *desktop = getenv ("XDG_CURRENT_DESKTOP");
+	if ((remote && remote[0]) || !desktop || !desktop[0])
+		return true;
+	return strstr (desktop, "Spatiand") != NULL;
+}
+
 #ifdef USE_OPENXR
 
 #define XR_NO_PROTOTYPES
@@ -205,30 +229,6 @@ static void		XR_AimHoldDown_f (void)
 static void XR_AimHoldUp_f (void)
 {
 	xr_aim_held = false;
-}
-
-/*
-===============
-XR_DesktopIs3D
-
-Whether there is a room to draw in, or only a flat desktop to be a window on. spatiand-host says
-for the session it streams to (SPATIAND_GLASSES, then set_glasses: XR_WatchDesktop); a session of
-Spatiand's own names itself in XDG_CURRENT_DESKTOP. Spatiand's runtime answers on any desktop, and
-without a compositor to show them in its pictures go nowhere, so finding a runtime does not settle it.
-===============
-*/
-qboolean XR_DesktopIs3D (void)
-{
-	const char *glasses = getenv ("SPATIAND_GLASSES");
-	if (glasses && !strcmp (glasses, "0"))
-		return false;
-	if (COM_CheckParm ("-xr"))
-		return true;
-	const char *remote = getenv ("SPATIAND_REMOTE_APP");
-	const char *desktop = getenv ("XDG_CURRENT_DESKTOP");
-	if ((remote && remote[0]) || !desktop || !desktop[0])
-		return true;
-	return strstr (desktop, "Spatiand") != NULL;
 }
 
 #ifdef __linux__
@@ -1317,6 +1317,7 @@ qboolean XR_Enabled (void)
 	return false;
 }
 void	 XR_Shutdown (void) {}
+void	 XR_WatchDesktop (void) {}
 VkResult XR_CreateVulkanInstance (PFN_vkGetInstanceProcAddr get_proc_addr, const VkInstanceCreateInfo *info, VkInstance *instance)
 {
 	return VK_ERROR_INITIALIZATION_FAILED;
