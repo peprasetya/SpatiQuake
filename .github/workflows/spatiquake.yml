@@ -24,7 +24,7 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y meson ninja-build libsdl2-dev libvorbis-dev libmpg123-dev libflac-dev \
-          libopusfile-dev libopenxr-dev
+          libopusfile-dev libopenxr-dev libcurl4-openssl-dev
     # The parts of the Vulkan SDK the build uses: newer headers and a spirv-opt with
     # --canonicalize-ids (Ubuntu's are too old), as upstream's AppImage image does.
     # Kept between runs; when fetched, retried (LunarG's server has dropped the connection mid-way).
@@ -75,7 +75,7 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y xvfb mesa-vulkan-drivers libsdl2-2.0-0 libvorbisfile3 libmpg123-0t64 \
-          libflac12t64 libopusfile0 libopenxr-loader1
+          libflac12t64 libopusfile0 libopenxr-loader1 libcurl4t64
     - uses: actions/download-artifact@v8
       with:
         name: spatiquake-linux
@@ -111,7 +111,7 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y xvfb mesa-vulkan-drivers libsdl2-2.0-0 libvorbisfile3 libmpg123-0t64 \
-          libflac12t64 libopusfile0 libopenxr-loader1 libwayland-dev pkg-config vulkan-validationlayers
+          libflac12t64 libopusfile0 libopenxr-loader1 libcurl4t64 libwayland-dev pkg-config vulkan-validationlayers
     - uses: actions/checkout@v6
       with:
         repository: peprasetya/spatiand

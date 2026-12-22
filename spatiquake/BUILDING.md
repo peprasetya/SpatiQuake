@@ -59,14 +59,15 @@ This is for working on the engine itself. It builds just `vkquake`, linked again
 own libraries, so it isn't meant to be copied to another machine.
 
 You need meson, ninja, a C compiler, glslang, spirv-tools, SDL2 or SDL3, the Vulkan headers and
-loader, the OpenXR loader and headers, and vorbis, mpg123, flac and opusfile. For example:
+loader, the OpenXR loader and headers, curl, and vorbis, mpg123, flac and opusfile. For example:
 
 * **Arch, or SteamOS with a distrobox**: `meson ninja glslang spirv-tools sdl2 vulkan-headers
-  vulkan-icd-loader openxr libvorbis mpg123 flac opusfile`
+  vulkan-icd-loader openxr curl libvorbis mpg123 flac opusfile`
 * **Fedora**: `meson ninja-build glslang spirv-tools SDL2-devel vulkan-headers vulkan-loader-devel
-  openxr-devel libvorbis-devel libmpg123-devel flac-devel opusfile-devel`
+  openxr-devel libcurl-devel libvorbis-devel libmpg123-devel flac-devel opusfile-devel`
 * **Ubuntu 24.04 / Debian**: `meson ninja-build glslang-tools spirv-tools libsdl2-dev
-  libvulkan-dev libopenxr-dev libvorbis-dev libmpg123-dev libflac-dev libopusfile-dev`.
+  libvulkan-dev libopenxr-dev libcurl4-openssl-dev libvorbis-dev libmpg123-dev libflac-dev
+  libopusfile-dev`.
   Ubuntu's Vulkan headers and `spirv-opt` are older than the engine wants: build with
   `-Dbuildtype=debugoptimized` (which skips `spirv-opt`), and if the headers are too old, put
   newer ones from https://github.com/KhronosGroup/Vulkan-Headers first in `PKG_CONFIG_PATH`.

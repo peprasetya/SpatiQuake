@@ -22,12 +22,34 @@ network access to some hosts (LunarG's SDK, ffmpeg.org, fteqcc.org). So:
 * Notes from the smoke test: `wait` counts frames that pass while a map loads and the client joins
   over the loopback; on CI's runners those ran out before the client had the server's first
   message, so the picture was taken (or not) before the game began, depending on timing. The
-  engine has a command for it, `waitforgame` (in `Quake/cmd.c`): the rest of the script is set
+  engine has a command for it, `waitforgame` (in `Quake/core/cmd.c`): the rest of the script is set
   aside until the client has spawned in the map (or no game is being joined), while the command
   buffer goes on running -- the server's part of joining arrives as commands added to it, so a
   script that blocked the buffer would never see the game begin (the first try did just that). In a game `quit` opens the quit menu, which dims the screen (and the OpenXR mode's 2D
   layer): the test disconnects first. A screenshot asked for in a frame that got no image to draw
   into is now kept for the next frame, not dropped.
+
+## Upstream
+
+Merged up to vkQuake 1.38.0 (22 December 2026; before that 1.37.1). What it changed here:
+
+* 1.38.0 sorts the sources into folders and splits the large files. The OpenXR mode's swapchains, and
+  taking an image of theirs for a frame, are in `Quake/renderer/swapchain.c` (`R_CreateXRSwapchains`,
+  `R_SetXRTarget`); `Quake/renderer/video_sdl.c` keeps the window, the Vulkan instance and device, the
+  GPU times and the image's last barrier.
+* It needs libcurl, as its Mods menu can download mods. The engine asks two servers
+  (`kexquake.s3.amazonaws.com`, `q1tools.github.io`) for their lists at every start; `-noaddons` stops
+  that. The package holds libcurl and the libraries it needs, and now every library's licence
+  (`licences/libraries`).
+* It has its own fix for a screenshot asked for in a frame that got no image, so ours is gone.
+* **Checked** without a display, on an AMD GPU (RADV) in an Arch container, against the engine from
+  before the merge: in `lq_e1m1` the eyes, the 2D and the flat window are the same pictures (a
+  blinking lamp apart) in seven
+  render modes (transparency, antialiasing, a lower render size, SSAO, `r_indirect 2`), the
+  swapchains being made again between them; Vulkan's validation layer, synchronisation checks
+  included, reports nothing; a save from 1.37.1 loads; `set_glasses` changes flat to 3D and back in
+  the same process, with the game kept.
+* **Not checked**: on a Deck, through spatiand-host, with glasses, or with a pad or keyboard in hand.
 
 ## Flat and 3D desktops
 

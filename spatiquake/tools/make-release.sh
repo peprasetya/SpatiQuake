@@ -28,6 +28,8 @@ mkdir -p "$APP/bin" "$APP/lib" "$APP/licences"
 if [[ -d "$ENGINE" ]]; then
     cp "$ENGINE/usr/bin/vkquake" "$APP/bin/"
     [[ -d "$ENGINE/usr/lib" ]] && cp -a "$ENGINE/usr/lib/." "$APP/lib/"
+    # The licences of those libraries, which linuxdeploy gathers by package.
+    [[ -d "$ENGINE/usr/share/doc" ]] && cp -a "$ENGINE/usr/share/doc" "$APP/licences/libraries"
 else
     cp "$ENGINE" "$APP/bin/vkquake"
 fi
