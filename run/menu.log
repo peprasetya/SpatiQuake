@@ -9,7 +9,7 @@ ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 Command line: /home/runner/work/SpatiQuake/SpatiQuake/build/vkquake -basedir /home/runner/work/SpatiQuake/SpatiQuake/game -window -width 960 -height 540 +exec spatiquake_smoke.cfg
 Using SDL version 2.30.0
 Detected 4 CPUs.
-Initializing vkQuake 1.37.1
+Initializing vkQuake 1.38.0
 Built with GCC 13.3.0
 Host_Init
 Steam library not found.
@@ -18,7 +18,7 @@ Console initialized.
 UDP4 Initialized
 UDPv6 Initialized
 Server using protocol 999+ (FTE-RMQ)
-Exe: 18:23:46 Oct 28 2026 
+Exe: 09:15:47 Dec 23 2026 
 SDL Video Driver: x11
 OpenXR: no runtime with XR_KHR_vulkan_enable2
 
@@ -32,7 +32,7 @@ Instance extensions:
 
 Vendor: MESA
 Device: llvmpipe (LLVM 20.1.2, 256 bits)
-Driver: llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)
+Driver: llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
 Using FP16 shader arithmetic
 Using subgroup operations
 Using ray queries
@@ -44,13 +44,13 @@ Device extensions:
  VK_EXT_subgroup_size_control
  VK_KHR_acceleration_structure
  VK_KHR_push_descriptor
- VK_EXT_descriptor_indexing
  VK_KHR_buffer_device_address
  VK_KHR_deferred_host_operations
  VK_KHR_shader_float_controls
  VK_KHR_spirv_1_4
  VK_KHR_acceleration_structure
  VK_KHR_ray_query
+ VK_EXT_descriptor_indexing
 Using A2B10G10R10 color buffer format
 Using D32_S8 depth buffer format
 
@@ -89,4 +89,4 @@ couldn't exec config.cfg
 couldn't exec autoexec.cfg
 execing spatiquake_smoke.cfg
 Reallocating dynamic vertex buffers (512 KB)
-Wrote vkQuake--20261028-182524-00.png
+Wrote vkQuake--20261223-094057-00.png
