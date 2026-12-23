@@ -9,7 +9,7 @@ ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 Command line: /home/runner/work/SpatiQuake/SpatiQuake/build/vkquake -basedir /home/runner/work/SpatiQuake/SpatiQuake/game -window -width 960 -height 540 -xr +exec spatiquake_smoke.cfg
 Using SDL version 2.30.0
 Detected 4 CPUs.
-Initializing vkQuake 1.37.1
+Initializing vkQuake 1.38.0
 Built with GCC 13.3.0
 Host_Init
 Steam library not found.
@@ -18,7 +18,7 @@ Console initialized.
 UDP4 Initialized
 UDPv6 Initialized
 Server using protocol 999+ (FTE-RMQ)
-Exe: 18:23:46 Oct 28 2026 
+Exe: 09:15:47 Dec 23 2026 
 SDL Video Driver: x11
 OpenXR runtime: Spatiand 0.1.0
 OpenXR: 1920 x 1080 per eye
@@ -33,7 +33,7 @@ Instance extensions:
 
 Vendor: MESA
 Device: llvmpipe (LLVM 20.1.2, 256 bits)
-Driver: llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)
+Driver: llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
 Using FP16 shader arithmetic
 Using subgroup operations
 Using ray queries
@@ -45,13 +45,13 @@ Device extensions:
  VK_EXT_subgroup_size_control
  VK_KHR_acceleration_structure
  VK_KHR_push_descriptor
- VK_EXT_descriptor_indexing
  VK_KHR_buffer_device_address
  VK_KHR_deferred_host_operations
  VK_KHR_shader_float_controls
  VK_KHR_spirv_1_4
  VK_KHR_acceleration_structure
  VK_KHR_ray_query
+ VK_EXT_descriptor_indexing
 OpenXR: session made
 Using A2B10G10R10 color buffer format
 Using D32_S8 depth buffer format
@@ -92,14 +92,14 @@ execing config.cfg
 couldn't exec autoexec.cfg
 execing spatiquake_smoke.cfg
 
-vkQuake 1.37.1 Server (11815 CRC)
+vkQuake 1.38.0 Server (8824 CRC)
 
 
 
 Rats Behind Bars
 Using protocol fte999
 Allocating surface submodel indices (75 KB)
-Allocating lightmap compute surface data (1214 KB)
+Allocating lightmap compute surface data (1822 KB)
 Allocating acceleration structure data (4766 KB)
 Reallocating dynamic AS scratch buffer (8192 KB)
 Allocating indirect draw data (4 KB, 229 draws)
@@ -108,13 +108,13 @@ Allocating visibility buffers (5 KB)
 player entered the game
 Reallocating dynamic storage buffers (2 KB)
 xr_bench: measuring 20 frames
-xr_bench: 20 frames in lq_e1m1, display 13.89 ms (72 Hz); 19 late (95.0%), 907 display frames missed
+xr_bench: 20 frames in lq_e1m1, display 13.89 ms (72 Hz); 19 late (95.0%), 820 display frames missed
   GPU ms         avg    p95    max
-  left eye    332.97 339.90 339.90
-  right eye   314.56 321.76 321.76
-  2D           10.18  11.35  11.35
-  all three   657.71
-  CPU ms      674.10 980.15 980.15
+  left eye    299.96 305.78 305.78
+  right eye   284.34 292.20 292.20
+  2D           11.09  13.19  13.19
+  all three   595.38
+  CPU ms      610.16 883.10 883.10
   a frame: 15.0 lightmap blocks updated, 0.0 dynamic lights
 xr_bench: added to /home/runner/work/SpatiQuake/SpatiQuake/game/id1/xr_bench.txt
 Client player removed
