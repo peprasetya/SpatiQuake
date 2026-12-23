@@ -49,7 +49,9 @@ Merged up to vkQuake 1.38.0 (22 December 2026; before that 1.37.1). What it chan
   swapchains being made again between them; Vulkan's validation layer, synchronisation checks
   included, reports nothing; a save from 1.37.1 loads; `set_glasses` changes flat to 3D and back in
   the same process, with the game kept.
-* **Not checked**: on a Deck, through spatiand-host, with glasses, or with a pad or keyboard in hand.
+* **Checked installed** (22 and 23 December 2026), hidden: on a Deck, in a window, as Steam starts it
+  and in the OpenXR mode; through a real spatiand-host, changing from flat to 3D and back.
+* **Not checked**: with glasses, or with a pad or keyboard in hand.
 
 ## Flat and 3D desktops
 
@@ -61,6 +63,21 @@ desktop it is an ordinary window with keyboard and mouse, and says `set_layer wi
 made through the runtime or for a window and cannot change over in place, so the engine saves a
 single-player game, execs itself and loads it. A local Spatiand session gets no such word from
 Spatiand when glasses come or go; only spatiand-host's applications change over.
+
+## Closing
+
+In the OpenXR mode the window belongs to the runtime. When it is closed, or the room or the host that
+shows it goes away, the runtime ends the session and the engine quits (`XR_Quit`) as it does at a
+desktop window's close button, by the same SDL event: at once, saving the settings but not the game.
+Until 23 December 2026 it ran `quit`, which asks first, in a picture nobody was shown any more, and
+the game went on unseen until it was killed.
+
+* **Checked**, hidden: through spatiand-host and in Spatiand's own room, on a PC and on a Deck, the
+  window closed in a game, in a menu and after a change from flat to 3D and back, and the host or the
+  room killed. The game ended within two seconds every time.
+* It needs a Spatiand runtime with the fix of 23 December 2026 (12bb58ba in Spatiand). An older one
+  takes an ordinary message for the end of the connection and tells the game to exit at its first
+  picture: SpatiQuake used to freeze there, and now it quits.
 
 ## Done
 

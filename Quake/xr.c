@@ -634,6 +634,28 @@ uint32_t XR_GetSwapchainImages (VkImage *images, uint32_t capacity)
 
 /*
 ===============
+XR_Quit
+
+The window was closed in the room, or whatever showed it has gone. What a desktop window's close
+button does, and by the same event, which the next frame reads: the quit command would ask first,
+in a picture nobody is shown any more.
+===============
+*/
+static void XR_Quit (void)
+{
+	SDL_Event event;
+	SDL_zero (event);
+#ifdef USE_SDL3
+	event.type = SDL_EVENT_QUIT;
+#else
+	event.type = SDL_QUIT;
+#endif
+	xr_session_running = false;
+	SDL_PushEvent (&event);
+}
+
+/*
+===============
 The session's state
 ===============
 */
@@ -673,8 +695,7 @@ static void XR_PollEvents (void)
 				break;
 			case XR_SESSION_STATE_EXITING:
 			case XR_SESSION_STATE_LOSS_PENDING:
-				xr_session_running = false;
-				Cbuf_AddText ("quit\n");
+				XR_Quit ();
 				break;
 			default:
 				break;
@@ -682,8 +703,7 @@ static void XR_PollEvents (void)
 			break;
 		}
 		case XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING:
-			xr_session_running = false;
-			Cbuf_AddText ("quit\n");
+			XR_Quit ();
 			break;
 		default:
 			break;
