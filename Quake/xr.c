@@ -1278,7 +1278,11 @@ void XR_UpdateInput (void)
 
 	cl.xr_head_yaw = head_angles[YAW];
 	if (key_dest == key_game && !CL_AngleLocked () && !cls.demoplayback) // a demo's angles are the demo's
+	{
 		VectorCopy (xr_aim_angles, cl.viewangles);
+		// CL_AdjustAngles rounds the yaw down each frame: round it here, or the next frame takes that for a turn.
+		cl.viewangles[YAW] = anglemod (cl.viewangles[YAW]);
+	}
 	xr_last_aim_yaw = cl.viewangles[YAW];
 }
 
