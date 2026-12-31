@@ -1531,8 +1531,18 @@ int SCR_ModalMessage (const char *text, float timeout) // johnfitz -- timeout
 	do
 	{
 		Sys_SendKeyEvents ();
+		XR_UpdateInput (); // the OpenXR mode's pad, which IN_Commands leaves to the runtime
 		Key_GetGrabbedInput (&lastkey, &lastchar);
-		Sys_Sleep (16);
+		if (XR_SessionRunning ())
+		{
+			// The runtime needs pictures all the time, and waits for the display in each.
+			scr_drawdialog = true;
+			SCR_UpdateScreen (false);
+			scr_drawdialog = false;
+			Sys_Sleep (1); // if it did not wait
+		}
+		else
+			Sys_Sleep (16);
 		if (timeout)
 			time2 = Sys_DoubleTime (); // johnfitz -- zero timeout means wait forever.
 	} while (lastchar != 'y' && lastchar != 'Y' && lastchar != 'n' && lastchar != 'N' && lastkey != K_ESCAPE && lastkey != K_ABUTTON && lastkey != K_BBUTTON &&
