@@ -190,7 +190,8 @@ void V_DriftPitch (void)
 {
 	float delta, move;
 
-	if (noclip_anglehack || !cl.onground || cls.demoplayback || CL_AngleLocked ())
+	// In the OpenXR mode the pitch is where the hand or the head points: nothing else may move it.
+	if (noclip_anglehack || !cl.onground || cls.demoplayback || CL_AngleLocked () || XR_Enabled ())
 	// FIXME: noclip_anglehack is set on the server, so in a nonlocal game this won't work.
 	{
 		cl.driftmove = 0;
