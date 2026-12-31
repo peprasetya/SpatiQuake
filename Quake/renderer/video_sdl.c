@@ -1870,6 +1870,15 @@ void GL_DrawSceneUpscale (cb_context_t *cbx)
 	if (!vulkan_globals.scene_upscale_descriptor_set)
 		return;
 
+	// The OpenXR mode's 2D layer has no scene under it, and must stay see-through where nothing is drawn.
+	if (R_XRTargetIsLayer ())
+	{
+		const VkClearAttachment clear = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT, .colorAttachment = 0};
+		const VkClearRect		rect = {{{0, 0}, {vid.width, vid.height}}, 0, 1};
+		vkCmdClearAttachments (cbx->cb, 1, &clear, 1, &rect);
+		return;
+	}
+
 	R_BeginDebugUtilsLabel (cbx, "Scene Upscale");
 	const VkViewport viewport = {0, 0, vid.width, vid.height, 0, 1};
 	const struct
