@@ -18,7 +18,7 @@ Console initialized.
 UDP4 Initialized
 UDPv6 Initialized
 Server using protocol 999+ (FTE-RMQ)
-Exe: 09:15:47 Dec 23 2026 
+Exe: 00:12:14 Jan  1 2027 
 SDL Video Driver: x11
 OpenXR runtime: Spatiand 0.1.0
 OpenXR: 1920 x 1080 per eye
@@ -108,13 +108,13 @@ Allocating visibility buffers (5 KB)
 player entered the game
 Reallocating dynamic storage buffers (2 KB)
 xr_bench: measuring 20 frames
-xr_bench: 20 frames in lq_e1m1, display 13.89 ms (72 Hz); 19 late (95.0%), 820 display frames missed
+xr_bench: 20 frames in lq_e1m1, display 13.89 ms (72 Hz); 19 late (95.0%), 594 display frames missed
   GPU ms         avg    p95    max
-  left eye    299.96 305.78 305.78
-  right eye   284.34 292.20 292.20
-  2D           11.09  13.19  13.19
-  all three   595.38
-  CPU ms      610.16 883.10 883.10
+  left eye    219.93 234.45 234.45
+  right eye   207.23 225.10 225.10
+  2D            8.01   9.87   9.87
+  all three   435.17
+  CPU ms      447.37 650.85 650.85
   a frame: 15.0 lightmap blocks updated, 0.0 dynamic lights
 xr_bench: added to /home/runner/work/SpatiQuake/SpatiQuake/game/id1/xr_bench.txt
 Client player removed
